@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía de Desigualdades — Precálculo 12.º Grado</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(','\\)'], ['$','$']], displayMath: [['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+  :root {
+    --bg: #F7F4EE;
+    --surface: #FFFFFF;
+    --surface-alt: #F0EDE6;
+    --ink: #1A1714;
+    --ink-muted: #6B6560;
+    --ink-faint: #A09990;
+    --accent: #2D5A3D;
+    --accent-light: #EAF2EC;
+    --accent-mid: #4A8C62;
+    --warn: #7A4010;
+    --warn-light: #FDF0E6;
+    --info: #1A3A5C;
+    --info-light: #EAF0F8;
+    --border: #DDD8CF;
+    --gold: #B8860B;
+    --gold-light: #FDF8E6;
+    --serif: 'Instrument Serif', Georgia, serif;
+    --sans: 'DM Sans', sans-serif;
+    --mono: 'DM Mono', monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.75;
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--ink);
+    color: #F7F4EE;
+    padding: 3.5rem 2rem 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: 40%;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.05);
+  }
+  .header-inner { max-width: 820px; margin: 0 auto; position: relative; z-index: 1; }
+  .header-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(247,244,238,0.5);
+    margin-bottom: 1rem;
+  }
+  header h1 {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 400;
+    line-height: 1.15;
+    margin-bottom: 1rem;
+  }
+  header h1 em { font-style: italic; color: #A8C5B0; }
+  .header-meta {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .header-pill {
+    font-size: 12px;
+    padding: 4px 14px;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 100px;
+    color: rgba(247,244,238,0.75);
+    font-family: var(--mono);
+    letter-spacing: 0.04em;
+  }
+
+  /* ── INDEX TABLE ── */
+  .index-section { max-width: 820px; margin: 0 auto; padding: 2.5rem 2rem; }
+  .index-title {
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    font-weight: 400;
+    margin-bottom: 1rem;
+    color: var(--ink-muted);
+    font-style: italic;
+  }
+  .index-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 8px;
+  }
+  .index-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: var(--ink);
+    transition: border-color 0.15s, transform 0.15s;
+  }
+  .index-item:hover { border-color: var(--accent-mid); transform: translateY(-1px); }
+  .index-num {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink-faint);
+    min-width: 20px;
+  }
+  .index-info { flex: 1; }
+  .index-info span { font-size: 13px; display: block; color: var(--ink); font-weight: 400; }
+  .index-info small { font-size: 11px; color: var(--ink-faint); }
+
+  /* ── MAIN CONTENT ── */
+  main { max-width: 820px; margin: 0 auto; padding: 0 2rem 4rem; }
+
+  .section-divider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 3rem 0 1.5rem;
+  }
+  .section-divider h2 {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    font-weight: 400;
+    white-space: nowrap;
+  }
+  .section-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  /* ── PROBLEM CARD ── */
+  .problem {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 1.5rem;
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+  .problem:hover { box-shadow: 0 4px 24px rgba(0,0,0,0.06); }
+
+  .problem-header {
+    padding: 1.1rem 1.4rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .badge {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 100px;
+    font-weight: 500;
+  }
+  .b-basico { background: var(--accent-light); color: var(--accent); }
+  .b-basico-int { background: #EEF5FF; color: #1A3A5C; }
+  .b-intermedio { background: var(--info-light); color: var(--info); }
+  .b-avanzado { background: var(--gold-light); color: var(--gold); }
+
+  .problem-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .problem-body { padding: 1.4rem; }
+
+  /* Before box */
+  .before-box {
+    background: var(--surface-alt);
+    border-radius: 8px;
+    padding: 1rem 1.1rem;
+    margin-bottom: 1.2rem;
+    font-size: 14px;
+    color: var(--ink-muted);
+    line-height: 1.8;
+  }
+  .before-box .label {
+    font-family: var(--mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--ink-faint);
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+  .before-box strong { color: var(--ink); font-weight: 500; }
+  .before-box p { margin-bottom: 0.4rem; }
+  .before-box p:last-child { margin-bottom: 0; }
+  .highlight-eq {
+    font-size: 15px;
+    color: var(--ink);
+    display: block;
+    margin: 0.3rem 0 0.8rem;
+  }
+
+  /* Steps */
+  .steps { list-style: none; margin-bottom: 1.2rem; }
+  .steps li {
+    display: flex;
+    gap: 12px;
+    padding: 0.55rem 0;
+    border-bottom: 1px solid #F0EDE6;
+    font-size: 14px;
+    align-items: flex-start;
+  }
+  .steps li:last-child { border-bottom: none; }
+  .step-num {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: #F7F4EE;
+    font-family: var(--mono);
+    font-size: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  /* Answer */
+  .answer {
+    background: var(--accent-light);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 0.8rem 1.1rem;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--accent);
+    margin-bottom: 1rem;
+  }
+  .answer .answer-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    display: block;
+    margin-bottom: 0.3rem;
+    color: var(--accent-mid);
+  }
+
+  /* Lesson */
+  .lesson {
+    font-size: 13px;
+    color: var(--ink-muted);
+    font-style: italic;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--border);
+    line-height: 1.7;
+  }
+  .lesson strong { font-style: normal; color: var(--ink); font-weight: 500; }
+
+  /* ── SUMMARY TABLE ── */
+  .summary-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    margin-top: 1rem;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  thead th {
+    background: var(--ink);
+    color: #F7F4EE;
+    padding: 10px 16px;
+    text-align: left;
+    font-weight: 500;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  tbody td {
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+    line-height: 1.6;
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr:hover td { background: var(--surface-alt); }
+  tbody td:first-child { font-weight: 500; white-space: nowrap; }
+  tbody td:last-child { color: var(--warn); font-size: 13px; }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 2rem;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--ink-faint);
+    letter-spacing: 0.06em;
+    border-top: 1px solid var(--border);
+    max-width: 820px;
+    margin: 0 auto;
+  }
+
+  @media (max-width: 600px) {
+    header { padding: 2rem 1.25rem; }
+    .index-section, main { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .index-grid { grid-template-columns: 1fr; }
+    table { font-size: 12px; }
+    thead th, tbody td { padding: 8px 10px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <p class="header-tag">Taller Sumativo · Modo explicación completa</p>
+    <h1><em>Desigualdades</em><br>Problemas resueltos paso a paso</h1>
+    <div class="header-meta">
+      <span class="header-pill">Matemáticas Precálculo</span>
+      <span class="header-pill">12.º Grado</span>
+      <span class="header-pill">Panamá</span>
+    </div>
+  </div>
+</header>
+
+<section class="index-section">
+  <p class="index-title">Índice — niveles de dificultad</p>
+  <div class="index-grid">
+    <a href="#p1" class="index-item">
+      <span class="index-num">01</span>
+      <div class="index-info"><span>Lineal simple con paréntesis</span><small>Básico</small></div>
+    </a>
+    <a href="#p2" class="index-item">
+      <span class="index-num">02</span>
+      <div class="index-info"><span>Lineal — coeficiente negativo</span><small>Básico</small></div>
+    </a>
+    <a href="#p3" class="index-item">
+      <span class="index-num">03</span>
+      <div class="index-info"><span>Inecuación doble con fracción</span><small>Básico-Intermedio</small></div>
+    </a>
+    <a href="#p4" class="index-item">
+      <span class="index-num">04</span>
+      <div class="index-info"><span>Valor absoluto — Teorema 1</span><small>Intermedio</small></div>
+    </a>
+    <a href="#p5" class="index-item">
+      <span class="index-num">05</span>
+      <div class="index-info"><span>Valor absoluto — Teorema 2</span><small>Intermedio</small></div>
+    </a>
+    <a href="#p6" class="index-item">
+      <span class="index-num">06</span>
+      <div class="index-info"><span>Racional — tabla de signos</span><small>Avanzado</small></div>
+    </a>
+    <a href="#p7" class="index-item">
+      <span class="index-num">07</span>
+      <div class="index-info"><span>Cuadrática — factorización</span><small>Avanzado</small></div>
+    </a>
+    <a href="#p8" class="index-item">
+      <span class="index-num">08</span>
+      <div class="index-info"><span>Cuadrática — coef. negativo</span><small>Avanzado</small></div>
+    </a>
+  </div>
+</section>
+
+<main>
+
+  <!-- ═══════════ SECCIÓN A ═══════════ -->
+  <div class="section-divider"><h2>Sección A — Problemas básicos</h2></div>
+
+  <!-- PROBLEMA 1 -->
+  <div class="problem" id="p1">
+    <div class="problem-header">
+      <span class="badge b-basico">Básico</span>
+      <span class="problem-title">Problema 1 · Lineal simple con paréntesis</span>
+    </div>
+    <div class="problem-body">
+      <div class="before-box">
+        <span class="label">Antes de resolver — identifica</span>
+        <p><strong>Resolver:</strong> <span class="highlight-eq">\( 6x - 4 \geq 2(x + 4) \)</span></p>
+        <p><strong>Datos:</strong> ecuación con paréntesis.</p>
+        <p><strong>Piden:</strong> el valor o intervalo de \(x\) que cumple la inecuación.</p>
+        <p><strong>Fórmula:</strong> inecuación lineal — despejar \(x\); invertir signo si se divide por negativo.</p>
+      </div>
+      <ul class="steps">
+        <li><span class="step-num">1</span><span>Distribuir el 2: \(\;6x - 4 \geq 2x + 8\)</span></li>
+        <li><span class="step-num">2</span><span>Pasar términos con \(x\) al lado izquierdo: \(\;6x - 2x \geq 8 + 4\)</span></li>
+        <li><span class="step-num">3</span><span>Simplificar: \(\;4x \geq 12\)</span></li>
+        <li><span class="step-num">4</span><span>Dividir entre 4 (positivo — signo <strong>no</strong> cambia): \(\;x \geq 3\)</span></li>
+        <li><span class="step-num">5</span><span>Notación de intervalo: \(\;[3,\,+\infty)\)</span></li>
+      </ul>
+      <div class="answer">
+        <span class="answer-label">Respuesta final</span>
+        \( x \geq 3 \;\Rightarrow\; [3,\,+\infty) \)
+      </div>
+      <p class="lesson">Al distribuir paréntesis primero, la inecuación se convierte en un despeje directo. El signo no cambia porque dividimos entre un número positivo.</p>
+    </div>
+  </div>
+
+  <!-- PROBLEMA 2 -->
+  <div class="problem" id="p2">
+    <div class="problem-header">
+      <span class="badge b-basico">Básico</span>
+      <span class="problem-title">Problema 2 · Lineal simple — coeficiente negativo</span>
+    </div>
+    <div class="problem-body">
+      <div class="before-box">
+        <span class="label">Antes de resolver — identifica</span>
+        <p><strong>Resolver:</strong> <span class="highlight-eq">\( -5x > 20 \)</span></p>
+        <p><strong>Fórmula:</strong> inecuación lineal — <em>atención</em> al dividir por número negativo → el signo se invierte.</p>
+      </div>
+      <ul class="steps">
+        <li><span class="step-num">1</span><span>Dividir ambos lados entre \(-5\).</span></li>
+        <li><span class="step-num">2</span><span>Como \(-5\) es negativo, el signo \(>\) <strong>se invierte</strong> a \(<\).</span></li>
+        <li><span class="step-num">3</span><span>Resultado: \(\;x < -4\)</span></li>
+        <li><span class="step-num">4</span><span>Notación de intervalo: \(\;(-\infty,\,-4)\)</span></li>
+        <li><span class="step-num">5</span><span>Verificación con \(x = -5\): \(\;-5(-5) = 25 > 20\) ✓ &nbsp; (\(-5\) está en \((-\infty,-4)\))</span></li>
+      </ul>
+      <div class="answer">
+        <span class="answer-label">Respuesta final</span>
+        \( x < -4 \;\Rightarrow\; (-\infty,\,-4) \)
+      </div>
+      <p class="lesson">Dividir por un número negativo <strong>siempre</strong> invierte el símbolo de desigualdad. Es el error más común del tema.</p>
+    </div>
+  </div>
+
+  <!-- PROBLEMA 3 -->
+  <div class="problem" id="p3">
+    <div class="problem-header">
+      <span class="badge b-basico-int">Básico-Intermedio</span>
+      <span class="problem-title">Problema 3 · Inecuación doble con fracción</span>
+    </div>
+    <div class="problem-body">
+      <div class="before-box">
+        <span class="label">Antes de resolver — identifica</span>
+        <p><strong>Resolver:</strong> <span class="highlight-eq">\(\displaystyle 3 \leq \frac{2x - 3}{5} < 7\)</span></p>
+        <p><strong>Fórmula:</strong> inecuación doble — operar los <em>tres</em> miembros simultáneamente.</p>
+      </div>
+      <ul class="steps">
+        <li><span class="step-num">1</span><span>Multiplicar los tres miembros por 5: \(\;15 \leq 2x - 3 < 35\)</span></li>
+        <li><span class="step-num">2</span><span>Sumar 3 a los tres miembros: \(\;18 \leq 2x < 38\)</span></li>
+        <li><span class="step-num">3</span><span>Dividir entre 2 (positivo): \(\;9 \leq x < 19\)</span></li>
+        <li><span class="step-num">4</span><span>Notación de intervalo: \(\;[9,\,19)\)</span></li>
+        <li><span class="step-num">5</span><span>Verificación con \(x = 10\): \(\;\dfrac{2(10)-3}{5} = \dfrac{17}{5} = 3.4\) — cumple \(3 \leq 3.4 < 7\) ✓</span></li>
+      </ul>
+      <div class="answer">
+        <span class="answer-label">Respuesta final</span>
+        \( 9 \leq x < 19 \;\Rightarrow\; [9,\,19) \)
+      </div>
+      <p class="lesson">En una inecuación doble, todo lo que hagas a un miembro se aplica a los tres. <strong>Nunca operes solo el centro.</strong></p>
+    </div>
+  </div>
+
+  <!-- ═══════════ SECCIÓN B ═══════════ -->
+  <div class="section-divider"><h2>Sección B — Problemas intermedios</h2></div>
+
+  <!-- PROBLEMA 4 -->
+  <div class="problem" id="p4">
+    <div class="problem-header">
+      <span class="badge b-intermedio">Intermedio</span>
+      <span class="problem-title">Problema 4 · Valor absoluto — Teorema 1 (menor que)</span>
+    </div>
+    <div class="problem-body">
+      <div class="before-box">
+        <span class="label">Antes de resolver — identifica</span>
+        <p><strong>Resolver:</strong> <span class="highlight-eq">\( |7x + 8| < 5 \)</span></p>
+        <p><strong>Fórmula — Teorema 1:</strong> \(\;|f(x)| < a \;\Rightarrow\; -a < f(x) < a\) — convierte a inecuación doble.</p>
+      </div>
+      <ul class="steps">
+        <li><span class="step-num">1</span><span>Aplicar Teorema 1: \(\;-5 < 7x + 8 < 5\)</span></li>
+        <li><span class="step-num">2</span><span>Restar 8 a los tres miembros: \(\;-13 < 7x < -3\)</span></li>
+        <li><span class="step-num">3</span><span>Dividir entre 7 (positivo): \(\;\displaystyle -\frac{13}{7} < x < -\frac{3}{7}\)</span></li>
+        <li><span class="step-num">4</span><span>Notación de intervalo: \(\;\left(-\dfrac{13}{7},\,-\dfrac{3}{7}\right)\)</span></li>
+        <li><span class="step-num">5</span><span>Verificación con \(x = -1\): \(\;-\tfrac{13}{7} \approx -1.86\) y \(-\tfrac{3}{7} \approx -0.43\). Sí, \(-1\) cumple ✓</span></li>
+      </ul>
+      <div class="answer">
+        <span class="answer-label">Respuesta final</span>
+        \( \left(-\dfrac{13}{7},\;-\dfrac{3}{7}\right) \approx (-1.86,\;-0.43) \)
+      </div>
+      <p class="lesson">Cuando el valor absoluto tiene "menor que", la solución es un intervalo <strong>entre</strong> dos valores. Regla mnemónica: \(<\) significa <em>entre</em>.</p>
+    </div>
+  </div>
+
+  <!-- PROBLEMA 5 -->
+  <div class="problem" id="p5">
+    <div class="problem-header">
+      <span class="badge b-intermedio">Intermedio</span>
+      <span class="problem-title">Problema 5 · Valor absoluto — Teorema 2 (mayor que)</span>
+    </div>
+    <div class="problem-body">
+      <div class="before-box">
+        <span class="label">Antes de resolver — identifica</span>
+        <p><strong>Resolver:</strong> <span class="highlight-eq">\( |-7x - 5| > 10 \)</span></p>
+        <p><strong>Fórmula — Teorema 2:</strong> \(\;|f(x)| > a \;\Rightarrow\; f(x) < -a \;\cup\; f(x) > a\) — dos casos separados.</p>
+      </div>
+      <ul class="steps">
+        <li><span class="step-num">1</span><span>Aplicar Teorema 2: \(\;-7x - 5 < -10 \;\cup\; -7x - 5 > 10\)</span></li>
+        <li><span class="step-num">2</span><span><strong>Caso 1:</strong> \(-7x - 5 < -10 \;\Rightarrow\; -7x < -5\) — dividir entre \(-7\) (negativo, signo invierte): \(\;x > \dfrac{5}{7}\)</span></li>
+        <li><span class="step-num">3</span><span><strong>Caso 2:</strong> \(-7x - 5 > 10 \;\Rightarrow\; -7x > 15\) — dividir entre \(-7\) (negativo, signo invierte): \(\;x < -\dfrac{15}{7}\)</span></li>
+        <li><span class="step-num">4</span><span>Unir los dos casos: \(\;x < -\dfrac{15}{7} \;\cup\; x > \dfrac{5}{7}\)</span></li>
+        <li><span class="step-num">5</span><span>Notación de intervalo: \(\;\left(-\infty,\,-\dfrac{15}{7}\right) \cup \left(\dfrac{5}{7},\,+\infty\right)\)</span></li>
+      </ul>
+      <div class="answer">
+        <span class="answer-label">Respuesta final</span>
+        \( \left(-\infty,\;-\dfrac{15}{7}\right) \cup \left(\dfrac{5}{7},\;+\infty\right) \approx (-\infty,\;-2.14) \cup (0.71,\;+\infty) \)
+      </div>
+      <p class="lesson">Cuando el valor absoluto tiene "mayor que", la solución son <strong>dos semirrectas separadas</strong>. Regla mnemónica: \(>\) significa <em>fuera</em>. Recuerda invertir el signo en cada caso al dividir entre negativo.</p>
+    </div>
+  </div>
+
+  <!-- ═══════════ SECCIÓN C ═══════════ -->
+  <div class="section-divider"><h2>Sección C — Problemas avanzados</h2></div>
+
+  <!-- PROBLEMA 6 -->
+  <div class="problem" id="p6">
+    <div class="problem-header">
+      <span class="badge b-avanzado">Avanzado</span>
+      <span class="problem-title">Problema 6 · Inecuación racional — tabla de signos</span>
+    </div>
+    <div class="problem-body">
+      <div class="before-box">
+        <span class="label">Antes de resolver — identifica</span>
+        <p><strong>Resolver:</strong> <span class="highlight-eq">\(\displaystyle \frac{x}{x - 1} < 0\)</span></p>
+        <p><strong>Fórmula:</strong> tabla de signos — encontrar valores críticos, analizar signo en cada intervalo; <em>nunca</em> incluir el denominador.</p>
+      </div>
+      <ul class="steps">
+        <li><span class="step-num">1</span><span>La fracción ya está en la forma \(\dfrac{P(x)}{Q(x)} < 0\). No hay que mover términos.</span></li>
+        <li><span class="step-num">2</span><span>Valores críticos: numerador \(x = 0\), denominador \(x = 1\).</span></li>
+        <li><span class="step-num">3</span><span>Dividir la recta numérica en tres intervalos: \((-\infty, 0)\), \((0, 1)\) y \((1, +\infty)\).</span></li>
+        <li><span class="step-num">4</span><span>Intervalo \((-\infty, 0)\): \(x < 0\) y \((x-1) < 0\) → cociente <strong>positivo</strong>. No cumple.</span></li>
+        <li><span class="step-num">5</span><span>Intervalo \((0, 1)\): \(x > 0\) y \((x-1) < 0\) → cociente <strong>negativo</strong>. ✓ Cumple.</span></li>
+        <li><span class="step-num">6</span><span>Intervalo \((1, +\infty)\): \(x > 0\) y \((x-1) > 0\) → cociente <strong>positivo</strong>. No cumple.</span></li>
+        <li><span class="step-num">7</span><span>\(x = 0\) no se incluye (signo estricto). \(x = 1\) <strong>nunca</strong> se incluye (hace la fracción indefinida).</span></li>
+        <li><span class="step-num">8</span><span>Notación de intervalo: \(\;(0,\,1)\)</span></li>
+      </ul>
+      <div class="answer">
+        <span class="answer-label">Respuesta final</span>
+        \( (0,\;1) \)
+      </div>
+      <p class="lesson">En racionales, <strong>nunca</strong> multipliques el denominador a ambos lados. Siempre usa la tabla de signos. El denominador jamás se incluye en la solución porque hace la función indefinida.</p>
+    </div>
+  </div>
+
+  <!-- PROBLEMA 7 -->
+  <div class="problem" id="p7">
+    <div class="problem-header">
+      <span class="badge b-avanzado">Avanzado</span>
+      <span class="problem-title">Problema 7 · Cuadrática — producto negativo</span>
+    </div>
+    <div class="problem-body">
+      <div class="before-box">
+        <span class="label">Antes de resolver — identifica</span>
+        <p><strong>Resolver:</strong> <span class="highlight-eq">\( 3x^2 - 12 < 0 \)</span></p>
+        <p><strong>Fórmula:</strong> factorizar, encontrar raíces, tabla de signos. Regla rápida: producto \(< 0\) → entre raíces.</p>
+      </div>
+      <ul class="steps">
+        <li><span class="step-num">1</span><span>Factorizar: \(\;3(x^2 - 4) < 0 \;\Rightarrow\; 3(x-2)(x+2) < 0\)</span></li>
+        <li><span class="step-num">2</span><span>Dividir entre 3 (positivo, signo no cambia): \(\;(x-2)(x+2) < 0\)</span></li>
+        <li><span class="step-num">3</span><span>Raíces: \(\;x = 2\) y \(x = -2\).</span></li>
+        <li><span class="step-num">4</span><span>El producto es negativo \((< 0)\). Regla rápida: solución <strong>entre</strong> las raíces.</span></li>
+        <li><span class="step-num">5</span><span>Solución: \(\;(-2,\,2)\) — sin incluir extremos porque el signo es estricto \(<\).</span></li>
+        <li><span class="step-num">6</span><span>Verificación con \(x = 0\): \(\;(0-2)(0+2) = -4 < 0\) ✓</span></li>
+      </ul>
+      <div class="answer">
+        <span class="answer-label">Respuesta final</span>
+        \( (-2,\;2) \)
+      </div>
+      <p class="lesson">Cuando el producto de dos factores es negativo, los factores tienen signos opuestos, lo cual ocurre <strong>entre</strong> las raíces. Si el producto fuera positivo, la solución estaría fuera.</p>
+    </div>
+  </div>
+
+  <!-- PROBLEMA 8 -->
+  <div class="problem" id="p8">
+    <div class="problem-header">
+      <span class="badge b-avanzado">Avanzado</span>
+      <span class="problem-title">Problema 8 · Cuadrática con coeficiente negativo</span>
+    </div>
+    <div class="problem-body">
+      <div class="before-box">
+        <span class="label">Antes de resolver — identifica</span>
+        <p><strong>Resolver:</strong> <span class="highlight-eq">\( -x^2 + 9 \leq 0 \)</span></p>
+        <p><strong>Fórmula:</strong> multiplicar por \(-1\) para hacer positivo el coeficiente de \(x^2\) — el signo cambia; luego factorizar.</p>
+      </div>
+      <ul class="steps">
+        <li><span class="step-num">1</span><span>Multiplicar toda la inecuación por \(-1\) (negativo → signo <strong>cambia</strong>): \(\;x^2 - 9 \geq 0\)</span></li>
+        <li><span class="step-num">2</span><span>Factorizar: \(\;(x-3)(x+3) \geq 0\)</span></li>
+        <li><span class="step-num">3</span><span>Raíces: \(\;x = 3\) y \(x = -3\).</span></li>
+        <li><span class="step-num">4</span><span>El producto es positivo \((\geq 0)\). Regla rápida: solución <strong>fuera</strong> de las raíces.</span></li>
+        <li><span class="step-num">5</span><span>Como el signo es \(\geq\) (incluye igualdad), los extremos <strong>sí</strong> se incluyen.</span></li>
+        <li><span class="step-num">6</span><span>Notación de intervalo: \(\;(-\infty,\,-3\,] \cup [\,3,\,+\infty)\)</span></li>
+      </ul>
+      <div class="answer">
+        <span class="answer-label">Respuesta final</span>
+        \( (-\infty,\;-3\,] \cup [\,3,\;+\infty) \)
+      </div>
+      <p class="lesson">Tip de oro: si el coeficiente de \(x^2\) es negativo, <strong>multiplica por \(-1\) primero</strong>. Trabajar con \(a > 0\) hace la factorización más intuitiva. Recuerda que esto invierte el signo.</p>
+    </div>
+  </div>
+
+  <!-- ═══════════ RESUMEN ═══════════ -->
+  <div class="section-divider"><h2>Resumen — Patrones clave</h2></div>
+
+  <div class="summary-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Tipo</th>
+          <th>Regla clave</th>
+          <th>Error típico a evitar</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Lineal</td>
+          <td>Si divides/multiplicas por negativo → invierte el signo</td>
+          <td>Dividir por negativo sin invertir el signo</td>
+        </tr>
+        <tr>
+          <td>Doble</td>
+          <td>Operar los tres miembros a la vez</td>
+          <td>Operar solo el centro</td>
+        </tr>
+        <tr>
+          <td>Val. absoluto \(<\)</td>
+          <td>\(|f(x)| < a \Rightarrow -a < f(x) < a\)</td>
+          <td>Olvidar el caso negativo</td>
+        </tr>
+        <tr>
+          <td>Val. absoluto \(>\)</td>
+          <td>\(|f(x)| > a \Rightarrow f(x) < {-a} \;\cup\; f(x) > a\)</td>
+          <td>Dar solo un caso</td>
+        </tr>
+        <tr>
+          <td>Racional</td>
+          <td>Tabla de signos, no cruzar denominador</td>
+          <td>Incluir el denominador en la solución</td>
+        </tr>
+        <tr>
+          <td>Cuadrática \(< 0\)</td>
+          <td>\((r_1,\,r_2)\) — entre raíces</td>
+          <td>Dar la solución de afuera en vez de adentro</td>
+        </tr>
+        <tr>
+          <td>Cuadrática \(> 0\)</td>
+          <td>\((-\infty, r_1) \cup (r_2, +\infty)\) — fuera de raíces</td>
+          <td>Dar el intervalo entre raíces</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</main>
+
+<footer>
+  Matemáticas Precálculo · 12.º Grado · Panamá &nbsp;·&nbsp; Fórmulas renderizadas con MathJax 3
+</footer>
+
+</body>
+</html>
